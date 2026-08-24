@@ -1,75 +1,123 @@
-# ![CI logo](https://codeinstitute.s3.amazonaws.com/fullstack/ci_logo_small.png)
+ # 2025-26 Premier League Season Analysis
 
-## Template Instructions
+## Project Overview
 
-Welcome,
+This project dives into the statistical world of football, and more accurately the 2025/26 Premier League season. Modern day sports have been revolutionised throughout the 21st Century with a growing focus on underlying statistical data, which inspired me to experience a surface level entry with this report on sports data analysis into the most watched league in the world.
 
-This is the Code Institute student template for the three Data Analytics capstone projects. We have preinstalled all of the tools you need to get started. It's perfectly okay to use this template as the basis for your project submissions. Click the `Use this template` button above to get started.
+The project uses Python for data preparation, exploratory analysis and visualisation.
 
-You can safely delete the Template Instructions section of this README.md file and modify the remaining paragraphs for your own project. Please do read the Template Instructions at least once, though! It contains some important information about the IDE and the extensions we use.
+## Dataset
 
-If you are working on the first capstone project, you can also delete `.python-version`, `.slugignore`, `Procfile` and `setup.sh` as they are only required for later dashboard projects. 
+The dataset obtain for the project was sourced from football-data.co.uk
+https://www.football-data.co.uk/englandm.php
 
-## How to use this repo
+The dataset contains a wide variety of data from all 380 games from the 2025/26 Premier League season.
 
-1. Use this template to create your GitHub project repo. Click the **Use this template** button, then click **Create a new repository**.
+The data is predominently used for gambling, and many of its 132 columns were valueless to the objective of this project.
 
-1. Copy the URL of your repository to your clipboard.
+Following ETL and Cleaning, the data contained 30 columns and 380 row, with each row representing a premier league game from that season.
 
-1. In VS Code, select **File** -> **Open Folder**.
+Examples of retains data are goals, shots, shots on target, corners, cards etc.
 
-1. Select your `vscode-projects` folder, then click the **Select Folder** button on Windows, or the **Open** button on Mac.
+## Project Objectives
 
-1. From the top menu in VS Code, select **Terminal** > **New Terminal** to open a new terminal.
+- Analyse the advantages of playing at home
+- Investigate scoring patterns.
+- Understand how effective teams retained half time leads.
+- Compare goalscoring output with shot conversion.
+- Investigate the correlation between discipline and results.
 
-1. In the terminal, type `git clone` followed by the URL of your GitHub repository. Then hit **Enter**. This command will download all the files in your GitHub repository into your vscode-projects folder.
+## ETL and Data Cleaning
 
-1. In VS Code, select **File** > **Open Folder** again.
+- Loaded in original CVS
+- Inspected and sorted missing, duplicate or undefined data.
+- Identified large portion of irrelevant data for analysis.
+- Removed unneccessary columns.
+- Renamed columns to remove abbreviations.
+- Converted date to datetime format.
+- Devised new statistical data - total goals
+                               - goal difference
+                               - 1st/2nd half goals
+                               - shot accuracy
+                               - shot conversion rate
 
-1. This time, navigate to and select the folder for the project you just downloaded. Then, click **Select Folder**.
+- checked clean data for missing values.
+- exported clean data for use in analysis notebook.
 
-1. A virtual environment is necessary when working with Python projects to ensure each project's dependencies are kept separate. You need to create your virtual environment, also called a venv, and then activate it whenever you return to your workspace.
-Click the gear icon in the lower left-hand corner of the screen to open the Manage menu and select **Command Palette** to open the VS Code command palette.
+The cleaned data was seperated into a new notebook to allow for clarity when differentiating and used as the source for the analysis.
 
-1. In the command palette, type: *create environment* and select **Python: Create Environment…**
+## Data Analysis and Visualisation
 
-1. Choose **Venv** from the dropdown list.
+The analysis notebook highlighted the folowing:
 
-1. Choose the Python version you installed earlier. Currently, we recommend Python 3.12.8
+- Premier League season overview and final standings. 
+- Positonal changes throughout the season.
+- Results distribution.
+- Home fixture advantage.
+- Goalscoring frequency per halves.
+- Half-time lead retention.
+- Goalscoring and conversion correlation.
+- Red card affdct on full-time results.
 
-1. **DO NOT** click the box next to `requirements.txt`; you need to complete additional steps before installing your dependencies. Click **OK**.
+These topics were illustrated through a multitude of various charts and graphs, each chosen to suit the unique topic.
 
-1. You will see a `.venv` folder appear in the file explorer pane, indicating that the virtual environment has been created.
 
-1. **Important**: Note that the `.venv` folder is in the `.gitignore` file so that Git won't track it.
+## Key Findings
 
-1. Return to the terminal by clicking on the TERMINAL tab, or click on the **Terminal** menu and choose **New Terminal** if no terminal is currently open.
+HOME ADVANTAGE: Home team won 42.6% of games, Away team 30.0%.
 
-1. In the terminal, use the command below to install your dependencies. This may take several minutes.
+SCORING BY HALF: Both teams scored more goals in second half compared to first.
 
- ```console
- pip3 install -r requirements.txt
- ```
+CHANCE EFFICIENCY: Quadrant analysis identified similar results to league table, with insights into teams were stronger attacking or defending.
 
-1. Open the `jupyter_notebooks` directory, and click on the notebook you want to open.
+RED CARDS: results generally appeared worse when teams received a red card, but the sample sizes were small and the timing of dismissals wasn't available, limiting how strongly you can interpret this relationship.
 
-1. Click the **Kernel** button, then choose **Python Environments**.
+SEASON PROGRESSION: As season progressed, teams position in table became more stagnant and accurate to their quality.
 
-Note that the kernel says `Python 3.12.8` as it inherits from the venv, so it will be Python-3.12.8 if that is what is installed on your PC. To confirm this, you can use the command below in a notebook code cell.
 
-```console
-! python --version
-```
+## Technologies Used
 
-## Deployment Reminders
+- Python - data preparation, analysis and visualisation.
+- Pandas - data manipulation and analysis.
+- NumPy - numerical operations.
+- Matplotlib - data visualisation.
+- Jupyter Notebook - ETL an cleaning, analysis and visualisation.
+- VS Code - development environment.
+- Git and GitHub - version control and project hosting.
 
-* The `.python-version`, `.slugignore`, `Procfile` and `setup.sh` files are necessary only if you are deploying a Streamlit app to Heroku as part of your submission for units 2 and 3. 
-* Set the `.python-version` Python version to a [Heroku-22](https://devcenter.heroku.com/articles/python-support#supported-runtimes) stack, currently supported version that most closely matches what you used in this project.
-* The project can be deployed to Heroku using the following steps.
+## Testing and Validation
 
-1. Log in to Heroku and create an App
-2. At the **Deploy** tab, select **GitHub** as the deployment method.
-3. Select your repository name and click **Search**. Once it is found, click **Connect**.
-4. Select the branch you want to deploy, then click **Deploy Branch**.
-5. The deployment process should happen smoothly if all deployment files are fully functional. Click the button **Open App** at the top of the page to access your App.
-6. If the slug size is too large, then add large files not required for the app to the `.slugignore` file.
+- Examined raw datasets columns, rows and data types.
+- Checked for missing an duplicate rows/data.
+- Checked cleaned data after conversion.
+- Verified correct number of rows and columns.
+- Checked newly engineered variables for undefined values.
+- Restarted and ran all notebook to ensure cells execute as programmed to and successfully.
+
+## AI Usage and Credits
+
+ChatGPT was used to assist with the development and debugging of code.
+Code from CodeInstitute LMS was also used to assist in development.
+
+DATA SOURCES:
+
+https://www.football-data.co.uk/englandm.php
+https://www.football-data.co.uk/notes.txt
+
+## Limitations and Future Improvements
+
+- Red Card statistic had poor sample size and was not accurate to how long teams spent with red card.
+- Timing of goals would have helped with accuracy on holding leads and further the hypothesis of tired players if more goals scored in the last 15 minutes or 90+.
+- Identified patterns and relationships between home advantage but did not prove the hypothesis true.
+- Illustrating the shots taken to goals scored relationship rather than calculating the stat may have been more insightful.
+
+## How to Run the Project
+
+- Copy this repository.
+- Open folder in VS Code.
+- Create and activate virtual environment.
+- Install required dependencies.
+- Open jupyter_notebooks folder
+- Run ETL notebook first to prepare and export clean data.
+- Run analysis and visualisation notebook using clean data.
+- Run all notebook cells to produce analysis and visualisations.
