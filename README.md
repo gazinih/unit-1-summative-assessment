@@ -1,5 +1,20 @@
  # 2025-26 Premier League Season Analysis
 
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Dataset](#dataset)
+- [Objectives](#objectives)
+- [Data Cleaning](#data-cleaning)
+- [Data Analysis and Visualisation](#data-analysis-and-visualisation)
+- [Key Insights](#key-insights)
+- [Technologies Used](#technologies-used)
+- [AI Usage](#ai-usage)
+- [Credits](#credits)
+- [How to Run the Project](#how-to-run-the-project)
+
+
+
 ## Project Overview
 
 This project dives into the statistical world of football, and more accurately the 2025/26 Premier League season. Modern day sports have been revolutionised throughout the 21st Century with a growing focus on underlying statistical data, which inspired me to experience a surface level entry with this report on sports data analysis into the most watched league in the world.
